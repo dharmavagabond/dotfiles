@@ -27,6 +27,7 @@ return {
             temperature = 0.2,
             top_p = 0.9,
             frequency_penalty = 0.3,
+            thinking = { type = "disabled" },
           },
         },
       },
