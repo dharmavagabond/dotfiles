@@ -1,3 +1,15 @@
+# zimfw
+if [ -f /usr/share/zimfw/zimfw.zsh ]; then
+  ZIM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/zim"
+  source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/.zstyle.zsh"
+
+  if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZIM_CONFIG_FILE:-${ZDOTDIR:-${HOME}}/.zimrc} ]]; then
+    source /usr/share/zimfw/zimfw.zsh init
+  fi
+
+  source ${ZIM_HOME}/init.zsh
+fi
+
 # FZF
 if command -v fzf &>/dev/null; then
   export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
@@ -21,18 +33,6 @@ if command -v vivid &>/dev/null; then
   local _ls_colors_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/ls_colors"
   [[ -f $_ls_colors_cache ]] || vivid generate rose-pine > $_ls_colors_cache
   export LS_COLORS=$(<$_ls_colors_cache)
-fi
-
-# zimfw
-if [ -f /usr/share/zimfw/zimfw.zsh ]; then
-  ZIM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/zim"
-  source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/.zstyle.zsh"
-
-  if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZIM_CONFIG_FILE:-${ZDOTDIR:-${HOME}}/.zimrc} ]]; then
-    source /usr/share/zimfw/zimfw.zsh init
-  fi
-
-  source ${ZIM_HOME}/init.zsh
 fi
 
 # Forgit
